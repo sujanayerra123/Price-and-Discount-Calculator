@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Price and Discount Calculator</title>
+    <style>
+      body {
+        padding: 20px 10px;
+      }
+      h1 {
+        text-align: center;
+      }
+      p {
+        text-align: center;
+        font-size: 20px;
+        color: #f37f1c;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Price and Discount Calculation</h1>
+    <p>Full Product Summary is in Console</p>
+    <script>
+      //Product Variables
+      let name = "Wireless Earbuds";
+      let basePrice = 1500;
+      let discountPercent = 10;
+      let taxRate = 5;
+      let stockStatus = "in_stock";
+
+      // Calling all functions
+      let discountedPrice = calculateDiscountedPrice(
+        basePrice,
+        discountPercent,
+      );
+      let taxAmount = calculateTax(discountPercent, taxRate);
+      let finalPrice = calculateFinalPrice(basePrice, discountPercent, taxRate);
+      let ShippingMessage = isFreeShipping(finalPrice);
+      let stockMessage = getStockMessage(stockStatus);
+
+      // Calculate Discounted Price
+      function calculateDiscountedPrice(price, discount) {
+        let discountedAmount = (price * discount) / 100;
+        return price - discountedAmount;
+      }
+      // Calculate Tax
+      function calculateTax(price, taxRate) {
+        let taxAmount = (price * taxRate) / 100;
+        return taxAmount;
+      }
+      // Calculate Final Price
+      function calculateFinalPrice(price, discount, taxRate) {
+        let discountedPrice = calculateDiscountedPrice(price, discount);
+        let taxAmount = calculateTax(discountedPrice, taxRate);
+        let finalAmount = discountedPrice + taxAmount;
+        return finalAmount;
+      }
+      // Check Free Shipping
+      function isFreeShipping(finalPrice) {
+        if (finalPrice >= 500) {
+          return "Free Shipping";
+        } else {
+          return "Shipping: Rs.49";
+        }
+      }
+      // Get Stock Message
+      function getStockMessage(status) {
+        if (status === "in_stock") {
+          return "in_stock";
+        } else if (status === "Limited Stock") {
+          return "Limited Stock";
+        } else if (status === "out_of_stock") {
+          return "Out of Stock";
+        }
+      }
+      // Price Summary
+      console.log("Product Price Summary");
+      console.log("Product Name: ", name);
+      console.log("Base Price: Rs.", basePrice);
+      console.log("Discount: ", discountPercent + " %");
+      console.log("Discounted Price: ", discountedPrice);
+      console.log("Tax Rate: ", taxRate + " %");
+      console.log("Tax Amount: ", taxAmount);
+      console.log("Final Price: Rs.", finalPrice);
+      console.log("Shipping: ", ShippingMessage);
+      console.log("Stock Status: ", stockMessage);
+    </script>
+  </body>
+</html>
